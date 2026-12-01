@@ -75,8 +75,7 @@ def save_png(src: Path, dest: Path) -> None:
     # Already cut out: corners are transparent and a real subject remains.
     corners = [px[2, 2], px[w - 3, 2], px[2, h - 3], px[w - 3, h - 3]]
     if all(c[3] == 0 for c in corners):
-        dest.parent.mkdir(parents=True, exist_ok=True)
-        im.save(dest, optimize=True)
+        write_image(im, dest)
         return
 
     thresh = 248
@@ -124,8 +123,15 @@ def save_png(src: Path, dest: Path) -> None:
         r, g, b, _ = px[x, y]
         px[x, y] = (r, g, b, 0)
 
+    write_image(im, dest)
+
+
+def write_image(im: Image.Image, dest: Path) -> None:
     dest.parent.mkdir(parents=True, exist_ok=True)
-    im.save(dest, optimize=True)
+    if dest.suffix.lower() == ".webp":
+        im.save(dest, format="WEBP", quality=82, method=6)
+    else:
+        im.save(dest, optimize=True)
 
 
 def file_md5(path: Path) -> str:
@@ -146,9 +152,9 @@ def main() -> None:
                 if digest in digests:
                     raise SystemExit(f"{slug}: source {i} duplicates earlier image ({spec})")
                 digests.append(digest)
-                out = IMG / f"nuevas-{slug}-{i}.png"
+                out = IMG / f"nuevas-{slug}-{i}.webp"
                 save_png(raw, out)
-                print(f"OK nuevas-{slug}-{i}.png  md5_raw={digest}  size={out.stat().st_size}")
+                print(f"OK nuevas-{slug}-{i}.webp  md5_raw={digest}  size={out.stat().st_size}")
 
 
 if __name__ == "__main__":
