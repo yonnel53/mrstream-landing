@@ -261,6 +261,24 @@ body {
     transition: opacity 0.25s ease;
 }
 
+/* Catálogo laptops: fotos con fondo transparente */
+body.catalog-laptops .gallery-slide {
+    background: transparent;
+    box-shadow: none;
+}
+
+body.catalog-laptops .gallery-slide img,
+body.catalog-laptops .image-frame {
+    background: transparent;
+    border: none;
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.25);
+    padding: 6px;
+}
+
+body.catalog-laptops .image-frame {
+    background: transparent;
+}
+
 .gallery-slide img.loaded {
     opacity: 1;
 }
